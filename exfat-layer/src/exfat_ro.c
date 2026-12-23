@@ -157,6 +157,7 @@ static int dir_raw(exfat_dir *d, uint8_t *out) {
     int r;
     if (d->done) return 0;
     if (d->dir.size != UNKNOWN_SIZE && d->pos >= d->dir.size) { d->done = 1; return 0; }
+    if (d->pos >= 0x10000000ull) { d->done = 1; return EXFAT_ERR_CORRUPT; }   /* hx_fixc3 C3 (A3): a folder is at most 256 MB */
     if (d->off >= v->cluster_size) {
         if (d->dir.no_fat_chain) {
             next = d->cluster + 1;

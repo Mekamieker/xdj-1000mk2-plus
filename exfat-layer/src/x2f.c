@@ -961,6 +961,12 @@ static void synth_fsinfo(const x2f_t *x, uint8_t *s) {
     put32(s + 508, 0xAA550000u);
 }
 
+/* hx_fixc3 C3 (A4): a listed file whose clusters are not on the stick: its first cluster, or the end of its NoFatChain run,
+ * lies outside the heap (a damaged stick). Its data is neither read nor written. */
+static int rec_bad(const x2f_t *x, const x2f_rec *e) {
+    return e->rfirst < 2 || e->rfirst - 2 >= x->ccount || (e->nofat && e->nreal > x->ccount - (e->rfirst - 2));
+}
+
 /* a fragmented file's exFAT chain as runs (a broken link ends it early) */
 static int file_runs(x2f_t *x, x2f_rec *e) {
     uint32_t i, c, raw, nr = 1, k = 0, *p;
@@ -987,6 +993,7 @@ static int file_map(x2f_t *x, x2f_rec *e, uint32_t fsec, uint32_t want, uint32_t
     uint32_t ralloc = e->nreal << x->rshift, rm = ((uint32_t)1 << x->rshift) - 1, j, k;
     int r;
     *run = 0;
+    if (rec_bad(x, e)) return X2F_ERR_CORRUPT;              /* hx_fixc3 C3 (A4) */
     if (fsec >= ralloc || !want) return X2F_OK;
     if (want > ralloc - fsec) want = ralloc - fsec;
     if (e->nofat) { *real = x->v->heap_lba + ((e->rfirst - 2) << x->rshift) + fsec; *run = want; return X2F_OK; }
@@ -1120,6 +1127,15 @@ uint32_t x2f_data_map(x2f_t *x, uint32_t lba, uint32_t n, uint32_t *real_out) {
     left = ((L.start + e->cut - vc) << x->spc_shift) - off;
     if (file_map(x, e, ((vc - L.start) << x->spc_shift) + off, n < left ? n : left, real_out, &run)) return 0;
     return run;
+}
+
+/* hx_fixc3 C3 (A4): 1 when virtual cluster vc is a listed file's data (below its cut, as x2f_data_map asks) but the file's
+ * clusters are not on the stick: the writer refuses such a sector instead of staging it. */
+int x2f_file_bad(x2f_t *x, uint32_t vc) {
+    x2f_loc L;
+    x2f_rec *e;
+    if (locate(x, vc, &L) != L_CHILD || L.dir || child(x, L.g, L.i, L.start, L.n, &e) || vc - L.start >= e->cut) return 0;
+    return rec_bad(x, e);
 }
 
 int x2f_read(x2f_t *x, uint32_t lba, uint32_t n, void *vbuf) {

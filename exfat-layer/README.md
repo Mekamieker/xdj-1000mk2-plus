@@ -1,6 +1,6 @@
 # exFAT layer
 
-This folder is the source code of the exFAT support in XDJ-1000MK2 Plus 1.2. It lets the player read exFAT USB sticks and drives, and save hot cues and memory points to them.
+This folder is the source code of the exFAT support in XDJ-1000MK2 Plus 1.3.3. It lets the player read exFAT USB sticks and drives, and save hot cues and memory points to them.
 
 It is a modified version of the exFAT layer of the [XDJ-1000MK2 Firmware Patcher](https://github.com/AudiEtoffe/xdj-1000mk2-firmware-patcher) by Audi Étoffe (version 2.01, commit `4799908`). Like the original, it is licensed under the GNU General Public License, version 2 only: see [LICENSE](LICENSE). The rest of XDJ-1000MK2 Plus is under the MIT License (see the [main README](../README.md#license)).
 
@@ -24,7 +24,8 @@ Each changed file says at the top that it was modified, when, and what changed. 
 - **Large libraries:** a compact folder index, so the number of different tracks you can load is not limited by memory. Listings are read again from the stick when needed.
 - **Real 8.3 short names**, so the player's folder views find the right files.
 - **Memory use capped**, so loading tracks never runs out of memory.
-- **Extra checks** of the volume's layout before it is used.
+- **Extra checks** of the volume's layout before it is used, and of a file's place on the stick before it is read or written, so a damaged stick is refused.
+- **Free space on large FAT32 sticks** is counted with larger reads at start-up, so the player stays responsive.
 - **Build:** the layer is placed in a region of an unpacked firmware image prepared by the XDJ-1000MK2 Plus build, and compiled with a bare `sh-elf` GCC toolchain instead of `sh4-linux-gnu`.
 
 ## Building

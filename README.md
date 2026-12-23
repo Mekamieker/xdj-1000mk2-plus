@@ -2,7 +2,7 @@
 
 A free firmware upgrade for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have, including the other player's waveform on your screen, key sync, all eight hot cues on one page and full-screen browsing.
 
-**Current version: 1.3.2**, released 16 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+**Current version: 1.3.3**, released 23 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
 
 > [!WARNING]
 > **Use at your own risk.** Plus changes your player's firmware. It is an independent project, not made or supported by Pioneer DJ or AlphaTheta. Test it before you play out, and keep your original update file so you can [go back to stock](#how-to-go-back-to-the-stock-firmware).
@@ -15,10 +15,10 @@ Tips help keep new features and fixes coming.
 
 | | |
 |---|---|
-| **Deck screen** | [Dual Waveform](#see-the-other-players-waveform) · [Remaining Time](#see-the-other-players-waveform) · [MS Readout](#see-the-other-players-waveform) · [Phase Meters](#three-phase-meters) · [Key Sync](#one-tap-key-sync) · [Key Shift](#key-shift-in-semitones) · [Camelot Keys](#camelot-or-classic-keys) · [Wide Waveform](#wider-waveforms-with-3-band) · [Tall Overview](#wider-waveforms-with-3-band) · [3-Band Waveform](#wider-waveforms-with-3-band) · [Large Time Display](#larger-time-and-real-tempo) · [Sync Tempo Display](#larger-time-and-real-tempo) · [Hide Track Title](#hide-the-track-title) · [Memory Cue Names](#memory-cue-names-in-next-cue) |
+| **Deck screen** | [Dual Waveform](#see-the-other-players-waveform) · [Remaining Time](#see-the-other-players-waveform) · [MS Readout](#see-the-other-players-waveform) · [Phase Meters](#three-phase-meters) · [Key Sync](#one-tap-key-sync) · [Key Shift](#key-shift-in-semitones) · [Camelot Keys](#camelot-or-classic-keys) · [Wide Waveform](#wider-waveforms-with-3-band) · [Tall Overview](#wider-waveforms-with-3-band) · [3-Band Waveform](#wider-waveforms-with-3-band) · [Large Time Display](#larger-time-and-real-tempo) · [Sync Tempo Display](#larger-time-and-real-tempo) · [Hide Track Title](#hide-the-track-title) · [Memory Cue Names](#memory-cue-names-in-next-cue) · [Link Info](#linked-players-at-a-glance) |
 | **Hot cues and loops** | [Perform Page](#jumps-loops-and-hot-cues-on-one-page) · [Perform Layout](#compact-or-large-perform-pads) · [Gate Cue](#gate-cue-for-hot-cues) · [Quick Pads](#quick-pads-on-the-deck-screen) · [32-Beat Jump & Loop](#jumps-and-loops-up-to-32-beats) · [Rotary Loop](#set-loops-with-the-rotary) · [Instant Vinyl Release](#instant-vinyl-release) |
-| **Browsing** | [Full Track Lists](#bpm-key-and-length-in-every-list) · [Column Switches](#choose-the-track-list-columns) · [Full-Screen Browsing](#swipe-for-full-screen-browsing) · [Album Covers](#covers-in-the-album-list) · [Browse Info](#track-details-while-you-browse) · [Track Info Page](#full-track-information-page) · [Track Filter](#full-screen-track-filter) · [Match Master](#match-tracks-to-the-master-player) · [My Tag Filter](#filter-by-rekordbox-my-tags) · [Fast Browsing & Reverse Sort](#faster-lists-and-reverse-sort) |
-| **Settings and touch** | [Light Theme](#dark-and-light-themes) · [Themed Headers](#coloured-title-strip-and-headers) · [Shortcut Page](#quick-settings-on-the-shortcut-page) · [Tap Tempo Box](#touch-controls-without-menus) · [Touch Controls](#touch-controls-without-menus) · [Languages](#new-screens-in-your-language) · [Custom Boot Logo](#your-own-start-up-logo-or-picture) |
+| **Browsing** | [Full Track Lists](#bpm-key-and-length-in-every-list) · [Column Switches](#choose-the-track-list-columns) · [Full-Screen Browsing](#swipe-for-full-screen-browsing) · [Album Covers](#covers-in-the-album-list) · [Browse Info](#track-details-while-you-browse) · [Track Info Page](#full-track-information-page) · [Track Filter](#full-screen-track-filter) · [Match Master](#match-tracks-to-the-master-player) · [My Tag Filter](#filter-by-rekordbox-my-tags) · [USB Auto Browse](#library-opens-when-you-plug-in-usb) · [Fast Browsing & Reverse Sort](#faster-lists-and-reverse-sort) |
+| **Settings and touch** | [Light Theme](#dark-and-light-themes) · [Themed Headers](#coloured-title-strip-and-headers) · [Shortcut Page](#quick-settings-on-the-shortcut-page) · [Utility Settings](#new-settings-in-utility) · [Tap Tempo Box](#touch-controls-without-menus) · [Touch Controls](#touch-controls-without-menus) · [Languages](#new-screens-in-your-language) · [Custom Boot Logo](#your-own-start-up-logo-or-picture) |
 | **Files and errors** | [exFAT Support](#exfat-sticks-with-cue-saving) · [WAV Extensible Support](#play-wav-files-stock-refuses) · [Error Reasons](#clear-reasons-when-a-track-wont-load) · [Emergency Loop Alert](#emergency-loop-warnings-explained) |
 | **Getting started** | [How to Install](#how-to-install) · [Updates](#updates) · [Back to Stock](#how-to-go-back-to-the-stock-firmware) · [Support the Project](#support-the-project) · [What's New](CHANGELOG.md) |
 
@@ -36,11 +36,17 @@ Tips help keep new features and fixes coming.
 
 ### See the other player's waveform
 
-The linked player's waveform scrolls in a band above yours, on the same scale, so beats in time line up and drift is easy to see. The title row shows its BPM, key and time left, and a small read-out shows how many milliseconds apart the beats are. Its label, such as P1, is in that player's colour, and the eye beside it hides your track's title.
+The linked player's waveform scrolls in a band above yours, on the same scale, so beats in time line up and drift is easy to see. The title row shows its BPM, key and time left, and a small read-out shows how many milliseconds apart the beats are. Its label, such as P1, is in that player's colour, and the eye beside it hides your track's title. When the other player is in a loop, the band shows it.
 
-On the master player the band shows MASTER PLAYER, as on the stock player. To see the other player there too, set **PHASE METER ON MASTER** in UTILITY to **SHOW**.
+By default, the master player shows MASTER PLAYER above its waveform. To show the other player's waveform or phase meter there, set **LINK DISPLAY ON MASTER** to **SHOW** in UTILITY.
 
 ![Deck screen with the second player's waveform above](img/deck.png)
+
+### Linked players at a glance
+
+Open INFO, then hold **INFO** for LINK INFO: a card for each linked player shows its track, artist, BPM and key, whether it is playing, and MASTER and SYNC tags. The selected card adds the track's colour, album, genre, length and star rating.
+
+![LINK INFO with one linked player](img/link-info.png)
 
 ### Three phase meters
 
@@ -66,7 +72,7 @@ Set **KEY** on the SHORTCUT page to **AUTO** (as exported), **Am** or **8A** (Ca
 
 ### Wider waveforms with 3-BAND
 
-The waveform is wider and scrolls smoothly, with thin beat marks as on the CDJ-3000X. An orange triangle marks where a loop starts. The track overview is taller, so breakdowns and drops are easy to spot. **3-BAND** joins BLUE and RGB, showing bass, mids and highs apart, on your waveform, the other player's and the track overview.
+The waveform is wider and taller than on the stock player, is drawn the way the CDJ-3000 draws it, and scrolls smoothly with thin beat marks. An orange triangle marks where a loop starts. The track overview is taller, so breakdowns and drops are easy to spot. **3-BAND** joins BLUE and RGB, showing bass, mids and highs apart, on your waveform, the other player's and the track overview.
 
 ![Deck screen in 3-BAND](img/deck-3band.png)
 
@@ -84,13 +90,13 @@ Set **NEXT CUE** in UTILITY to **NAMES** and the NEXT CUE box shows the names of
 
 ### Jumps, loops and hot cues on one page
 
-PERFORM shows all three at once, so you never switch pad modes mid-mix. Each hot cue shows where it sits in the track.
+PERFORM shows all three at once, so you never switch pad modes mid-mix. Each hot cue shows where it sits in the track, and an infinity mark if it holds a loop. Turn on **HOT CUE COLOR** in UTILITY to see softer versions of your rekordbox colours. For a beat jump, pick a size from 1 to 32 and tap **BACK** or **FWD**.
 
 ![PERFORM page](img/perform.png)
 
 ### Compact or large PERFORM pads
 
-The page above is the **COMPACT** layout. For bigger keys, closer to the stock player, set **PERFORM LAYOUT** in UTILITY to **LARGE**: BEAT JUMP on the bottom row, and a top row that switches between hot cues and loops.
+The page above is the **COMPACT** layout. For bigger keys, closer to the stock player, set **PERFORM LAYOUT** in UTILITY to **LARGE**: BEAT JUMP on the bottom row, and a top row that switches between hot cues and loops. **BANK** switches between hot cues A to D and E to H.
 
 ![PERFORM page, LARGE layout](img/perform-large.png)
 
@@ -119,7 +125,7 @@ Beat jump runs from 1 to 32 beats, and a playing loop moves by up to 32 (stock: 
 3. Turn the rotary while it plays to resize it.
 4. Hold **TAG TRACK/REMOVE** and push the rotary again to leave the loop.
 
-While you hold the button, the waveform shows the loop size. A short press still tags the track.
+The waveform shows the loop size once you turn or push the rotary, until shortly after you let go of the button. A short press still tags the track.
 
 ![Loop size shown on the waveform](img/loop.png)
 
@@ -129,13 +135,17 @@ In VINYL mode, letting go of the jog or pressing PLAY brings the track straight 
 
 ### BPM, key and length in every list
 
-Every track shows its BPM, key, length and artist, in larger text, with the selected row in blue and the loaded track highlighted.
+Every track shows its BPM, key, length and artist, in larger text, with the selected row in blue and the loaded track highlighted. Tracks in your TAG LIST show in amber (raspberry in the LIGHT theme), so you can see what you've tagged.
+
+Press **TAG TRACK/REMOVE** to tag the loaded track. A TAGGED badge confirms it beside the title, then shrinks to a small tag icon. Press again to remove the tag; the badge says UNTAGGED. This works on the deck screen, INFO, LINK INFO and PERFORM.
+
+![TAGGED badge beside the track title](img/deck-tagged.png)
 
 ![Track list](img/browse-list.png)
 
 ### Choose the track list columns
 
-Press MENU in a track list to switch ARTIST, BPM, KEY and TIME on or off. The title takes the room you free.
+Press MENU in a track list to switch ARTIST, BPM, KEY, TIME and COLOR on or off. COLOR is a small square in the track's rekordbox colour, before the BPM. If you don't see the squares after updating, switch COLOR on here. The title takes the room you free.
 
 ![COLUMNS panel](img/columns.png)
 
@@ -174,7 +184,7 @@ Hold **TRACK FILTER** in a track list for a full-screen filter page with large b
 - **RATING**, **COLOR** and **MY TAG**, with **CLEAR** to switch every tag off.
 - **MATCH MASTER**: the master player's BPM and key (see below).
 
-Tick the lines you want. **MATCHES** counts the tracks that fit, and **CLOSE** lists them.
+Tick the lines you want. **MATCHES** counts the tracks that fit, and **CLOSE** lists them. Hold **RESET** to clear the filter, MATCH MASTER included.
 
 ![TRACK FILTER page](img/filter.png)
 
@@ -182,7 +192,7 @@ On the deck screen, hold **TRACK FILTER** to open this page.
 
 ### Match tracks to the master player
 
-Tap **MATCH MASTER** on the filter page to take the master player's BPM and key as you hear them. It follows the master's next track while it is on. For one-press access, set **TRACK FILTER TAP** in UTILITY to **MATCH MASTER**: a short press of TRACK FILTER on the deck screen then lists the matching tracks.
+Tap **MATCH MASTER** on the filter page to take the master player's BPM and key as you hear them. It follows the master's next track while it is on. If the master's track has no key, only the BPM is used. For one-press access, set **TRACK FILTER TAP** in UTILITY to **MATCH MASTER**: a short press of TRACK FILTER on the deck screen then lists the matching tracks.
 
 ### Filter by rekordbox My Tags
 
@@ -190,13 +200,17 @@ MY TAG shows your four rekordbox My Tag categories side by side. Tick the tags y
 
 ![MY TAG page](img/mytag.png)
 
+### Library opens when you plug in USB
+
+With no track loaded, the library opens by itself when a USB drive is ready. It won't open over a track, a menu or PERFORM, or once you have tapped LINK. To open it yourself, set **USB AUTO BROWSE** in UTILITY to **OFF**. Before going back to an older Plus version, set it to **ON** again: older versions can read OFF as a different NEXT CUE or phase meter setting.
+
 ### Faster lists and reverse sort
 
-Lists open as fast as on the stock player and scroll smoothly, also over LINK. Tap the sort name at the top of a list to reverse it, such as highest BPM first.
+Lists open as fast as on the stock player and scroll smoothly, also over LINK. For the fastest LINK lists, use 1.3.3 on both players. Tap the sort name at the top of a list to reverse it, such as highest BPM first.
 
 ### Dark and light themes
 
-Set **THEME** in UTILITY to **LIGHT** for a light screen everywhere, or keep **DARK**. Colours, waveforms and covers stay as they are.
+Set **THEME** in UTILITY to **LIGHT** for a light screen everywhere, or keep **DARK**. Waveform colours are adjusted so they stay clear on the light page; covers stay as they are.
 
 | | DARK | LIGHT |
 |---|---|---|
@@ -223,6 +237,22 @@ SHORTCUT opens the settings you change most during a set:
 - **BROWSE**: the track list, playlists, search, matching tracks, MY SETTINGS and the key style
 
 ![SHORTCUT page](img/shortcut.png)
+
+WAVEFORM COLOR can be changed before you load a track, as long as a USB drive is in.
+
+### New settings in UTILITY
+
+Hold **MENU** to open UTILITY. Your choices are kept when the player is off.
+
+| Setting | Choices (default first) | What it does |
+|---|---|---|
+| **THEME** | DARK, LIGHT | [Dark or light screens](#dark-and-light-themes) |
+| **PERFORM LAYOUT** | COMPACT, LARGE | [Size of the PERFORM pads](#compact-or-large-perform-pads) |
+| **GATE CUE** | ON, OFF | [Hot cues from pause play while held, or play on](#gate-cue-for-hot-cues) |
+| **NEXT CUE** | BARS, NAMES | [Bar counts or memory cue names](#memory-cue-names-in-next-cue) |
+| **TRACK FILTER TAP** | OFF, MATCH MASTER | [Matching tracks with one press](#match-tracks-to-the-master-player) |
+| **LINK DISPLAY ON MASTER** | HIDE, SHOW | [The other player's waveform while you are MASTER](#see-the-other-players-waveform) |
+| **USB AUTO BROWSE** | ON, OFF | [Library opens when you plug in USB](#library-opens-when-you-plug-in-usb) |
 
 ### Touch controls without menus
 
@@ -293,25 +323,25 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 
 **On a Mac**
 
-1. Download `XDJ-Plus-Firmware-Patcher-1.3.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
+1. Download `XDJ-Plus-Firmware-Patcher-1.3.3.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
 2. Open it, drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 3. Click **Show in Finder** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 **On Windows**
 
-1. Download `XDJ-Plus-Firmware-Patcher-1.3.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
+1. Download `XDJ-Plus-Firmware-Patcher-1.3.3.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
 2. Open it. It is not signed yet, so if Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
 3. Drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 4. Click **Show in Explorer** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 **On Linux**
 
-Use the Python script below, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler, Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.3.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
+Use the Python script below, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler, Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.3.3.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
 
 ```
 git clone https://github.com/spotdgtl/xdj-1000mk2-plus.git
 cd xdj-1000mk2-plus/patcher
-./build-linux.sh ~/Downloads/xdj-patch-1.3.py
+./build-linux.sh ~/Downloads/xdj-patch-1.3.3.py
 ./build/xdj-plus ~/Downloads/XDJ1KMK2.UPD
 ```
 
@@ -338,16 +368,16 @@ Colours are simplified to fit, so flat artwork looks cleanest; transparent areas
 
 <br>
 
-The script makes the same file as the app. Download `xdj-patch-1.3.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
+The script makes the same file as the app. Download `xdj-patch-1.3.3.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
 
 ```
-python3 ~/Downloads/xdj-patch-1.3.py ~/Downloads/XDJ1KMK2.UPD
+python3 ~/Downloads/xdj-patch-1.3.3.py ~/Downloads/XDJ1KMK2.UPD
 ```
 
 If macOS offers to install Apple's Command Line Tools, accept, then run the command again. The new file is in the `XDJ1KMK2-plus` folder next to your original. For a full-screen start-up picture, add `--fullscreen` and an 800 × 480 PNG:
 
 ```
-python3 ~/Downloads/xdj-patch-1.3.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
+python3 ~/Downloads/xdj-patch-1.3.3.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
 ```
 
 </details>
@@ -371,11 +401,11 @@ From 1.3 on, you don't need to download anything new from GitHub:
 - **New firmware:** when you patch, the app fetches the newest Plus build, checks that it comes from this project, and uses it. The header shows which build you get.
 - **New app versions:** the Mac and Windows apps check for a newer version of themselves and ask before updating. Your files are not changed.
 
-Then repeat the install steps with the same official `XDJ1KMK2.UPD`, without going back to the stock firmware first. Move or delete the old `XDJ1KMK2-plus` folder before you patch: the 1.3 apps stop if the old file is still in it.
+Then repeat the install steps with the same official `XDJ1KMK2.UPD`, without going back to the stock firmware first. The 1.3.3 patchers replace the older Plus file for you. With the 1.3 ones, move or delete the old `XDJ1KMK2-plus` folder first, or they stop.
 
-Patch with internet. Without it, the apps make 1.3, the version built into them, not the newest.
+Patch with internet. Without it, the apps make the version built into them, which may not be the newest.
 
-If you have 1.2 or older, download the 1.3 app from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) once. The Python script and Linux patcher also fetch new firmware, but get new versions of themselves from the release page. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+If you have 1.2 or older, download the 1.3.3 app from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) once. The Python script and Linux patcher also fetch new firmware, but get new versions of themselves from the release page. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 To hear about new versions, open the **Watch** menu at the top of this page, choose **Custom** and tick **Releases**.
 
@@ -393,7 +423,7 @@ Once Plus is installed, the player accepts any `XDJ1KMK2.UPD` on the stick, olde
 
 <br>
 
-Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.3 first, then go back as above.
+Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.3.3 first, then go back as above.
 
 </details>
 

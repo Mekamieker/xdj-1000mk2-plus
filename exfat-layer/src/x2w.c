@@ -51,6 +51,7 @@
 #define NSHARE 8u                /* folders with a second entry (a rename or move under way) */
 #define FAIL (g_fail_line = __LINE__, -1)   /* the line of the last failure (diagnostic: x2w_stats) */
 static uint32_t g_fail_line;
+int x2f_file_bad(x2f_t *x, uint32_t vc);                 /* hx_fixc3 C3 (A4): in x2f.c (p_c3 leaves x2f.h as it is) */
 
 typedef struct { uint32_t vc, val; } w_fov;
 typedef struct { uint32_t vc, rsec, mask, fid, sc; } w_bk;   /* vc lives at real sectors rsec..; mask: sectors holding data;
@@ -407,6 +408,7 @@ static int it_next(x2w_t *w, const w_xd *d, w_it *it, uint32_t *lba, uint32_t *o
         if (nx < 2 || nx - 2 >= w->ccount || ++it->hops > w->ccount) return FAIL;
         it->cl = nx; it->off = 0;
     }
+    if (it->cl < 2 || it->cl - 2 >= w->ccount || it->pos >= 0x10000000u) return FAIL;   /* hx_fixc3 C3 (A3, A4) */
     *lba = rbase(w, it->cl) + (it->off >> 9); *off = it->off & 511u;
     it->off += 32; it->pos += 32;
     return 1;
@@ -628,11 +630,11 @@ static void set_stream(uint8_t *st, uint32_t first, int nofat, uint32_t size) {
 static int xd_grow(x2w_t *w, uint32_t fid, w_xd *d) {
     uint32_t cs = 1u << (9 + w->rsh), n = 0, last = d->first, R, i, pfid = 0;
     w_xd pd;
-    if (d->first < 2) return FAIL;
+    if (d->first < 2 || d->first - 2 >= w->ccount) return FAIL;   /* hx_fixc3 C3 (A4) */
     if (d->root) {
         uint32_t nx;
         for (;;) {
-            if (++n > w->ccount || xfat_get(w, last, &nx)) return FAIL;
+            if (++n > w->ccount || n > (0x10000000u >> (9 + w->rsh)) || xfat_get(w, last, &nx)) return FAIL;   /* hx_fixc3 (A3) */
             if (nx >= 0xFFFFFFF8u) break;
             if (nx < 2 || nx - 2 >= w->ccount) return FAIL;
             last = nx;
@@ -809,6 +811,16 @@ static void pend_whole(x2w_t *w, const w_bk *b) {
 
 /* ---------------- placing a file's clusters ---------------- */
 
+/* hx_fixc3 C3 (A4): an entry's chain of m clusters from first lies on the stick: the first cluster and every next one in the
+ * heap (a NoFatChain run ends inside it). Reads only (the FAT); a save in place or a delete checks it before it writes. */
+static int chain_ok(x2w_t *w, uint32_t first, int nofat, uint32_t m) {
+    uint32_t i, c = first;
+    if (c < 2 || c - 2 >= w->ccount || m > w->ccount) return FAIL;
+    if (nofat) return m > w->ccount - (c - 2) ? FAIL : 0;
+    for (i = 1; i < m; i++) if (!(c = xnext(w, c, 0))) return FAIL;
+    return 0;
+}
+
 /* cluster j of a file starts at the player's virtual cluster v (left = virtual clusters from there to the end of the file): is
  * it laid out in one staging cluster already, slot by slot, with nothing else in it? Then that cluster becomes the file's. */
 static int adopt(x2w_t *w, uint32_t v, uint32_t left, uint32_t *R) {
@@ -938,6 +950,7 @@ static int file_sync(x2w_t *w, uint32_t fid, const w_xd *d, int found, const uin
         if (s->e[32] != 0xC0 || (s->e[4] & 0x10) || le32(s->e + 60)) return FAIL;   /* a folder, or 4 GB and over */
         ofirst = le32(s->e + 52); olen = le32(s->e + 56); onofat = (s->e[33] & 2) != 0;
         if (ofirst >= 2 && olen) mold = ((olen - 1) >> (9 + w->rsh)) + 1; else ofirst = 0;
+        if (mold && chain_ok(w, ofirst, onofat, mold)) return FAIL;   /* hx_fixc3 C3 (A4): before anything is written */
         mcpy(keep, s->e, 64);
     } else if (!name_ok(w->nm, n) || w->fr_n < 2 + name_ents(n)) return FAIL;
     if (!(fid & NEWDIR) && (!found || !mold != !mnew) && x2f_dir_pin(w->x, fid - 1)) return FAIL;
@@ -1046,6 +1059,7 @@ static int del_entry(x2w_t *w, uint32_t fid, const uint8_t *o, uint32_t n) {
     if (!(fid & NEWDIR) && x2f_dir_pin(w->x, fid - 1)) return FAIL;
     ofirst = le32(s->e + 52); olen = le32(s->e + 56); onofat = (s->e[33] & 2) != 0;
     if (ofirst >= 2 && olen) mold = ((olen - 1) >> (9 + w->rsh)) + 1;
+    if (mold && chain_ok(w, ofirst, onofat, mold)) return FAIL;       /* hx_fixc3 C3 (A4): before anything is written */
     for (i = 0; i < w->nsh && w->sh[i] != ofirst; i++) {}
     if ((s->e[4] & 0x10) && i < w->nsh) {                    /* a renamed folder's old entry: the folder stays */
         w->sh[i] = w->sh[--w->nsh];
@@ -1107,6 +1121,7 @@ static int data_write(x2w_t *w, uint32_t lba, const uint8_t *s) {
     w_stg *g;
     if (b && b->rsec) { if (vwr(w, b->rsec + so, 1, s)) return FAIL; b->mask |= 1u << so; return 0; }
     if (!b && x2f_data_map(w->x, lba, 1, &real)) { w->st.inplace++; return vwr(w, real, 1, s); }
+    if (!b && x2f_file_bad(w->x, vc)) return FAIL;           /* hx_fixc3 C3 (A4): a damaged file's data is not staged */
     if (zero(s, SS)) return 0;                               /* the view of such a sector is zeros already */
     x2f_claim(w->x, vc);
     /* stage it: next to the cluster before it when that one was staged last, else at the start of a fresh staging cluster */
@@ -1273,19 +1288,22 @@ int x2w_open(x2w_t **out, x2f_t *x, exfat_vol *v, const x2f_mem *mem, x2w_write_
     it_open(&root, &it);
     while (it_next(w, &root, &it, &lba, &off) == 1) {
         const uint8_t *e = ent_at(w, lba, off);
-        uint32_t first, len;
+        uint32_t first, len, back;
         if (!e || !e[0]) break;
         if (e[0] != 0x81 || (e[1] & 1)) continue;
         first = le32(e + 20); len = le32(e + 24);
         if (le32(e + 28) || first < 2 || first - 2 >= w->ccount || len < ((w->ccount + 7) >> 3)) break;
         w->bm_nch = ((len - 1) >> (9 + w->rsh)) + 1;
         if (!(w->bm_ch = (uint32_t *)wal(w, w->bm_nch * 4))) break;
-        for (i = 0, c = first; i < w->bm_nch; i++) {
-            uint32_t nx = 0;
+        for (i = 0, c = first, back = 0; i < w->bm_nch; i++) {
+            uint32_t nx = 0, k;
             w->bm_ch[i] = c;
             if (i + 1 == w->bm_nch) break;
             if (xfat_get(w, c, &nx)) break;
             c = (nx >= 2 && nx - 2 < w->ccount) ? nx : c + 1;   /* no chain recorded: contiguous */
+            if (c - 2 >= w->ccount) break;                       /* hx_fixc3 C3 (A5): past the stick's end: not writable */
+            if (c <= w->bm_ch[i]) back = 1;                      /* a step back: from now on each cluster is looked up */
+            if (back) { for (k = 0; k <= i && w->bm_ch[k] != c; k++) {} if (k <= i) break; }   /* a loop: not writable */
         }
         w->ok = i + 1 == w->bm_nch;
         break;

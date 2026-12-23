@@ -206,7 +206,7 @@ static uint32_t g_heap_used;
  * folder) never comes here. First fit over the blocks in address order, a free block merged with the free blocks after it as
  * the search passes; 8-byte header (size with the header, 1 = in use). */
 #ifndef ARENA_LO
-#define ARENA_LO 0x0878C570u
+#define ARENA_LO 0x0878CDE0u      /* hx_fix133 C5: was 0x0878C570, inside the 17 px fonts (they end at 0x0878CDD8) */
 #define ARENA_HI 0x0879FC90u
 #endif
 #ifdef XDJ_TEST
@@ -572,4 +572,74 @@ static void ident_sub(void *disk, void *buf, unsigned rel) {
 }
 int xdj_ident(void *disk, void *buf)  { ident_sub(disk, buf, 0); return ORIG_PARSE1(disk, buf); }
 int xdj_ident2(void *disk, void *buf) { ident_sub(disk, buf, 0); return ORIG_PARSE2(disk, buf); }
-int xdj_ident3(void *disk, void *buf) { ident_sub(disk, buf, *(volatile uint16_t *)((char *)disk + 54)); return ORIG_PARSE3(disk, buf); }
+/* hx_boot (2026-12-04): a FAT32 stick whose FSInfo free count is unset (0xFFFFFFFF) makes stock count the free clusters itself
+ * (0x093AAB04, when it first needs the free space): every FAT entry through its one-sector reader, in the USB task, which runs
+ * above the gui task. On a 500 GB stick (64 MB FAT) the player froze for ~65 s in the emulator, screen and touch included (owner:
+ * "when i first start the tap just seems to not work"; design/hx_boot). Here, right after stock has read the FSInfo sector into
+ * disk[56] / disk[60], the same count is made with 64 KB reads and left in disk[56], where stock keeps its own result; stock's
+ * scan then never runs. Stock's rule is kept: entries 2 .. min(clusters + 2, FAT entries) whose 32-bit value is 0. Anything
+ * unexpected (no FAT32 boot sector, another FSInfo, a read error, no memory) leaves disk[56] alone: stock counts as before.
+ * Nothing is written to the stick. */
+#define FF_SECS 128u                              /* sectors a read: 64 KB */
+#define FF_DLY ((int (*)(int))0x0958BECC)          /* the RTOS's task delay (ms); returns at once where a task may not wait */
+#ifndef FF_YIELD_MS
+#define FF_YIELD_MS 5                              /* after every second read: the gui and panel tasks get the CPU meanwhile */
+#endif
+uint32_t g_ff_state, g_ff_count;                  /* test words: state 1 counted, 2 no memory, 3 no FAT32 volume, 4 FSInfo differs, 5 read error */
+static int ff_rd(void *disk, uint32_t abs, uint32_t n, void *buf) { return fw_orig_io(disk, 1, abs - disk44(disk), buf, n) == 0 ? 0 : -1; }
+static uint32_t ff_le16(const uint8_t *p) { return (uint32_t)p[0] | (uint32_t)p[1] << 8; }
+static int ff_bpb(const uint8_t *b)              /* a FAT32 boot sector with 512-byte sectors and a power-of-two cluster */
+{
+    return b[510] == 0x55 && b[511] == 0xAA && same8(b + 82, "FAT32   ") && ff_le16(b + 11) == 512 && b[13] && !(b[13] & (b[13] - 1))
+        && b[16] && le32(b + 36) && ff_le16(b + 22) == 0;
+}
+static void fat32_free(void *disk, const uint8_t *fsi)
+{
+    volatile uint32_t *d56 = (volatile uint32_t *)((char *)disk + 56);
+    uint8_t *b; uint32_t start = 0, rsvd, nfat, fsz, tot, sh, meta, nclus, end, s, cnt = 0, i, fh = 7, fs;
+    int idx = disk_index_of(disk);
+    if (idx < 0 || *d56 != 0xFFFFFFFFu) return;
+    if (g_ds[idx] && g_ds[idx]->mode == MODE_EXFAT) return;
+    b = (uint8_t *)fw_alloc(FF_SECS * 512u);
+    while (!b && fh > 3) { fh -= 2; b = (uint8_t *)fw_alloc(512u << fh); }      /* hx_audit2 B7: 16 KB, then 4 KB reads */
+    if (!b) { g_ff_state = 2; return; }
+    fs = 1u << fh;
+    g_ff_state = 5;
+    if (ff_rd(disk, 0, 1, b)) goto out;
+    if (!ff_bpb(b)) {                             /* an MBR: the first FAT32 partition */
+        if (b[510] != 0x55 || b[511] != 0xAA) { g_ff_state = 3; goto out; }
+        for (i = 0; i < 4; i++) { const uint8_t *e = b + 446 + 16 * i; if ((e[4] == 0x0B || e[4] == 0x0C) && le32(e + 8)) { start = le32(e + 8); break; } }
+        if (i == 4) { g_ff_state = 3; goto out; }
+        if (ff_rd(disk, start, 1, b)) goto out;
+        if (!ff_bpb(b)) { g_ff_state = 3; goto out; }
+    }
+    rsvd = ff_le16(b + 14); nfat = b[16]; fsz = le32(b + 36); tot = ff_le16(b + 19) ? ff_le16(b + 19) : le32(b + 32);
+    for (sh = 0; (1u << sh) < b[13]; sh++) {}
+    if (ff_le16(b + 48) != *(volatile uint16_t *)((char *)disk + 54)) { g_ff_state = 4; goto out; }      /* stock read another FSInfo sector */
+    meta = rsvd + nfat * fsz;
+    if (tot <= meta) { g_ff_state = 3; goto out; }
+    if (ff_rd(disk, start + ff_le16(b + 48), 1, b)) goto out;
+    for (i = 0; i < 512; i++) if (b[i] != fsi[i]) { g_ff_state = 4; goto out; }      /* the very sector stock read: the same volume */
+    nclus = (tot - meta) >> sh;
+    end = nclus + 2; if (end > fsz * 128u) end = fsz * 128u;
+    for (s = 0; s * 128u < end; s += fs) {
+        uint32_t n = fsz - s < fs ? fsz - s : fs, k = 0, last = n * 128u;
+        const uint32_t *w = (const uint32_t *)b;
+        if (ff_rd(disk, start + rsvd + s, n, b)) goto out;
+        if (s == 0) k = 2;
+        if (s * 128u + last > end) last = end - s * 128u;
+        for (; k < last; k++) if (!w[k]) cnt++;
+        if (FF_YIELD_MS && !((s + fs) & 255u)) FF_DLY(FF_YIELD_MS);      /* hx_audit2 B7: after every 256 sectors read, as before */
+    }
+    *d56 = cnt; g_ff_state = 1; g_ff_count = cnt;
+out:
+    fw_free(b);
+}
+int xdj_ident3(void *disk, void *buf)
+{
+    int r;
+    ident_sub(disk, buf, *(volatile uint16_t *)((char *)disk + 54));
+    r = ORIG_PARSE3(disk, buf);
+    { SAVE_MAC; fat32_free(disk, (const uint8_t *)buf); REST_MAC; }
+    return r;
+}

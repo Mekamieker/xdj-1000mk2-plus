@@ -1,5 +1,85 @@
 # What's new
 
+## 1.3.3, 23 December 2026
+
+Install it with the 1.3.3 patcher, or with the 1.3 one: it fetches 1.3.3 by itself when you patch with internet. Use the same official `XDJ1KMK2.UPD`.
+
+### New
+
+- Track lists show each track's rekordbox colour as a small square before the BPM. Switch it with COLOR under MENU > COLUMNS
+- USB AUTO BROWSE: the library opens by itself when you plug in a USB drive and no track is loaded. Set it to OFF in UTILITY to open it yourself, as before
+- Tag a track and a TAGGED badge confirms it beside the title, then shrinks to a small tag icon. Untag it and the badge says UNTAGGED. This works on the deck screen, INFO, LINK INFO and PERFORM
+- TAG TRACK/REMOVE now also tags the loaded track from PERFORM and from LINK INFO
+- The top waveform shows when the other player is in a loop
+- WAVEFORM COLOR on the SHORTCUT page can be changed with no track loaded, as long as a USB drive is in
+
+### Waveforms
+
+- Waveforms are drawn the way the CDJ-3000 draws them, in BLUE, RGB and 3-BAND, on the deck screen, PERFORM and the other player's band
+- Waveforms, beat marks, cues and loop edges scroll in finer steps
+- Your own waveform is taller, with higher peaks, and the other player's is a little shorter, closer to the CDJ-3000's proportions
+- Track position strips show finer detail, and the bass is no longer hidden behind the highs in 3-BAND
+- The waveform is easier to see inside a loop
+- The top waveform no longer steps back when a loop restarts
+- TYPE 2 phase meter rulers move more smoothly
+- The waveforms follow beat jumps, short loops and cue presses more closely, on your own player and the linked one
+- When a linked player brakes to a stop, its waveform slows down smoothly with it
+- The waveform keeps moving while INFO and BROWSE open
+- A new track starts once its waveform is on the screen
+
+### PERFORM and hot cues
+
+- COMPACT: hot cues are on the top row and BEAT JUMP on the bottom, as in LARGE
+- COMPACT BEAT JUMP: pick a size from 1 to 32, then tap BACK or FWD
+- LARGE: hot cue keys are equal in size, with DELETE CUE on the left and BANK on the right
+- With HOT CUE COLOR on, hot cues use softer versions of their rekordbox colours
+- Hot cues that hold a loop have a round infinity mark
+- Where a memory cue and a hot cue share a spot, the triangle sits in front and the letter moves clear of it
+- Delete mode is easier to read
+
+### Look
+
+- MASTER is red-orange, as on the CDJ-3000, with a slimmer MASTER PLAYER banner in new lettering
+- PHASE METER ON MASTER is now called LINK DISPLAY ON MASTER in UTILITY. Your HIDE or SHOW setting stays the same
+- LINK INFO is redesigned, with MASTER and SYNC tags, play or pause, track colour and star rating. Your own track's details now include its genre
+- A track in the TAG LIST shows its whole row in the tag colour, not just the title. In the LIGHT theme that colour is now raspberry
+- The SEARCH text sits in a box, with the number of results beside it
+- LIGHT theme: softer boxes and keys, black highs in 3-BAND, deeper RGB colours, beat marks as thin as in DARK, and clearer memory cues, PERFORM keys and TRACK FILTER numbers
+- LIGHT theme: the selected row in lists is a lighter blue
+- The PLAYER number box has a softer outline
+
+### Patcher apps
+
+- The Mac and Windows patchers are now 1.3.3 too. The 1.3 apps offer the update themselves
+- Patching again replaces your older Plus file, so you no longer have to move the `XDJ1KMK2-plus` folder first
+- If the check for newer firmware fails, the patcher says so and tells you which version it made
+- Clearer messages when you choose a zip file or an already patched file
+
+### Fixes
+
+- Swiping a full-screen list or INFO page no longer presses the hidden SYNC or MASTER key
+- NEXT CUE set to NAMES: the track title stays in the title row, tracks with coloured memory cues or memory loops show their names, and names stay correct after you set a hot cue
+- Cue names longer than 40 characters scroll to the end
+- Long scrolling titles are no longer cut off in full-screen lists
+- Full-screen lists with TRACK FILTER on no longer lose rows or details while you scroll
+- Fast CUE taps no longer slow the waveforms down
+- The key box no longer flashes when INFO closes
+- INFO shows the track number even when the list's total isn't known
+- LIGHT theme with BACKGROUND COLOR set to RED: the track title is now white, as with the other colours
+- The first tap on LINK shows the other player's library sooner
+- LINK lists keep up better with fast scrolling: BPM, key and time fill in sooner, from the top row down. It works best with 1.3.3 on both players
+- A full-screen LINK list stays full screen when you jump by letter
+- When the other player changes track, its old key and old waveform no longer show with the new track
+- Key sync always compares with the track the other player has loaded now
+- TRACK FILTER TAP is remembered when the player is off
+- A last-moment TRACK FILTER change is no longer lost when you close the page
+- Holding RESET on the TRACK FILTER page also turns MATCH MASTER off, and CLEAR MY TAG works without opening MY TAG first
+- MATCH MASTER filters by BPM only when the master's track has no key, and says so
+- Holding TAG TRACK/REMOVE in the TAG LIST works as a long press again
+- Tagging a track no longer brings up the loop size on the waveform. It shows once you turn or push the rotary with TAG TRACK/REMOVE held
+- 256 kbps MP3s show the right bit rate
+- Saving to a damaged exFAT drive is refused instead of risking a write in the wrong place
+
 ## 1.3.2, 16 December 2026
 
 Install it with the 1.3 patcher: it fetches 1.3.2 by itself when you patch with internet. Use the same official `XDJ1KMK2.UPD`.
