@@ -1,5 +1,29 @@
 # What's new
 
+## 1.3.4, 26 December 2026
+
+[Download the 1.3.4 patcher](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.4) or open your 1.3 or 1.3.3 app while online to update it. Patch the official v1.45 `XDJ1KMK2.UPD` again and update the player from USB.
+
+### Waveforms
+
+- BLUE, RGB and 3-BAND now use smoother edges to reduce flashing on thin peaks as the main waveform scrolls. This applies at all five zoom levels in DARK and LIGHT.
+- Loud peaks in BLUE and RGB keep their shape. The tallest peaks in 3-BAND now use the same height range.
+- The upper waveform shows the linked player’s hot cues as lettered flags and memory cues as red triangles.
+- You can change **WAVEFORM COLOR** in SHORTCUT before inserting a USB drive or loading a track.
+
+### Browsing and performance
+
+- In **BROWSE**, turn on **INFO** and leave a track selected for a moment. Long artist, album and genre names scroll automatically in both the 7-row and 12-row views. Short values stay still.
+- Press **MENU** inside a playlist to open **COLUMNS** directly.
+- The COMPACT quick pads now match PERFORM. Choose a beat jump size, then tap **BACK** or **FWD**. Both views remember the same size.
+- With **HOT CUE COLOR** on, pads use lighter shades of the colours you set in rekordbox. Letters and times turn white on darker pads.
+
+### Fixes
+
+- **NEXT CUE** now shows memory cue names after you change tracks. Named cues also count correctly in linked lists and the readout for the other player’s next memory cue.
+- Track details load faster over LINK when the quick pads are open. Returning from TAG LIST shows the tagged tracks again.
+- The player retries missing 3-BAND overview data and shows an error if a track fails to load with E-8302.
+
 ## 1.3.3, 23 December 2026
 
 Install it with the 1.3.3 patcher, or with the 1.3 one: it fetches 1.3.3 by itself when you patch with internet. Use the same official `XDJ1KMK2.UPD`.

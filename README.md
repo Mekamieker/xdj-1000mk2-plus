@@ -2,7 +2,9 @@
 
 A free firmware upgrade for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have, including the other player's waveform on your screen, key sync, all eight hot cues on one page and full-screen browsing.
 
-**Current version: 1.3.3**, released 23 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+**[Download 1.3.4](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.4)** · Released 26 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+
+**New in 1.3.4** · Smoother waveforms at every zoom level, cue markers for the linked player and scrolling artist, album and genre names in BROWSE.
 
 > [!WARNING]
 > **Use at your own risk.** Plus changes your player's firmware. It is an independent project, not made or supported by Pioneer DJ or AlphaTheta. Test it before you play out, and keep your original update file so you can [go back to stock](#how-to-go-back-to-the-stock-firmware).
@@ -37,6 +39,8 @@ Tips help keep new features and fixes coming.
 ### See the other player's waveform
 
 The linked player's waveform scrolls in a band above yours, on the same scale, so beats in time line up and drift is easy to see. The title row shows its BPM, key and time left, and a small read-out shows how many milliseconds apart the beats are. Its label, such as P1, is in that player's colour, and the eye beside it hides your track's title. When the other player is in a loop, the band shows it.
+
+Lettered flags mark the other player’s hot cues on the upper waveform. Red triangles mark memory cues.
 
 By default, the master player shows MASTER PLAYER above its waveform. To show the other player's waveform or phase meter there, set **LINK DISPLAY ON MASTER** to **SHOW** in UTILITY.
 
@@ -74,6 +78,8 @@ Set **KEY** on the SHORTCUT page to **AUTO** (as exported), **Am** or **8A** (Ca
 
 The waveform is wider and taller than on the stock player, is drawn the way the CDJ-3000 draws it, and scrolls smoothly with thin beat marks. An orange triangle marks where a loop starts. The track overview is taller, so breakdowns and drops are easy to spot. **3-BAND** joins BLUE and RGB, showing bass, mids and highs apart, on your waveform, the other player's and the track overview.
 
+BLUE, RGB and 3-BAND use smoother edges to reduce flashing on thin peaks at all five zoom levels, in both DARK and LIGHT.
+
 ![Deck screen in 3-BAND](img/deck-3band.png)
 
 ### Larger time and real tempo
@@ -90,7 +96,9 @@ Set **NEXT CUE** in UTILITY to **NAMES** and the NEXT CUE box shows the names of
 
 ### Jumps, loops and hot cues on one page
 
-PERFORM shows all three at once, so you never switch pad modes mid-mix. Each hot cue shows where it sits in the track, and an infinity mark if it holds a loop. Turn on **HOT CUE COLOR** in UTILITY to see softer versions of your rekordbox colours. For a beat jump, pick a size from 1 to 32 and tap **BACK** or **FWD**.
+PERFORM shows all three at once, so you never switch pad modes mid-mix. Each hot cue shows where it sits in the track, and an infinity mark if it holds a loop. Turn on **HOT CUE COLOR** in UTILITY to see each cue in a lighter shade of its rekordbox colour. For a beat jump, pick a size from 1 to 32 and tap **BACK** or **FWD**.
+
+![PERFORM with HOT CUE COLOR on: each hot cue in its own colour](img/perform-colours.png)
 
 ![PERFORM page](img/perform.png)
 
@@ -107,6 +115,8 @@ From pause, a hot cue plays while you hold it. To have it play on, as on the sto
 ### Quick pads on the deck screen
 
 Tap **NEXT CUE** and hot cue pads A to H replace the track position strip. Tap again for BEAT JUMP, again for BEAT LOOP, and once more to close. A slim bar above the pads shows the waveform; tap it to search. The pads follow PERFORM LAYOUT and also work on BROWSE, INFO and TAG LIST.
+
+In COMPACT, tap a beat jump size first, then **BACK** or **FWD** to jump. The quick pads and PERFORM share the same selection.
 
 ![Quick pads with hot cues A to H](img/quick-hotcue.png)
 
@@ -145,7 +155,7 @@ Press **TAG TRACK/REMOVE** to tag the loaded track. A TAGGED badge confirms it b
 
 ### Choose the track list columns
 
-Press MENU in a track list to switch ARTIST, BPM, KEY, TIME and COLOR on or off. COLOR is a small square in the track's rekordbox colour, before the BPM. If you don't see the squares after updating, switch COLOR on here. The title takes the room you free.
+Press MENU in a track list or playlist to switch ARTIST, BPM, KEY, TIME and COLOR on or off. COLOR is a small square in the track's rekordbox colour, before the BPM. If you don't see the squares after updating, switch COLOR on here. The title takes the room you free.
 
 ![COLUMNS panel](img/columns.png)
 
@@ -165,7 +175,7 @@ BROWSE > ALBUM shows each album's cover where the stock player shows a disc, als
 
 ### Track details while you browse
 
-With INFO on in BROWSE, the selected track's BPM, key, length, rating, cues, artist, album and genre appear beside the list.
+With INFO on in BROWSE, the selected track's BPM, key, length, rating, cues, artist, album and genre appear beside the list. Leave a track selected for about 1.5 seconds and any artist, album or genre name that runs out of room starts scrolling. Short values stay still. This works in the 7-row and 12-row views.
 
 ![Track info beside the list](img/info.png)
 
@@ -206,7 +216,7 @@ With no track loaded, the library opens by itself when a USB drive is ready. It 
 
 ### Faster lists and reverse sort
 
-Lists open as fast as on the stock player and scroll smoothly, also over LINK. For the fastest LINK lists, use 1.3.3 on both players. Tap the sort name at the top of a list to reverse it, such as highest BPM first.
+Lists open as fast as on the stock player and scroll smoothly, also over LINK. For the fastest LINK lists, use 1.3.3 or newer on both players. Tap the sort name at the top of a list to reverse it, such as highest BPM first.
 
 ### Dark and light themes
 
@@ -238,7 +248,7 @@ SHORTCUT opens the settings you change most during a set:
 
 ![SHORTCUT page](img/shortcut.png)
 
-WAVEFORM COLOR can be changed before you load a track, as long as a USB drive is in.
+WAVEFORM COLOR can be changed at any time, even with no track loaded and no USB drive in.
 
 ### New settings in UTILITY
 
@@ -323,25 +333,25 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 
 **On a Mac**
 
-1. Download `XDJ-Plus-Firmware-Patcher-1.3.3.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
+1. Download `XDJ-Plus-Firmware-Patcher-1.3.4.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
 2. Open it, drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 3. Click **Show in Finder** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 **On Windows**
 
-1. Download `XDJ-Plus-Firmware-Patcher-1.3.3.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
+1. Download `XDJ-Plus-Firmware-Patcher-1.3.4.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
 2. Open it. It is not signed yet, so if Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
 3. Drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 4. Click **Show in Explorer** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 **On Linux**
 
-Use the Python script below, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler, Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.3.3.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
+Use the Python script below, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler, Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.3.4.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
 
 ```
 git clone https://github.com/spotdgtl/xdj-1000mk2-plus.git
 cd xdj-1000mk2-plus/patcher
-./build-linux.sh ~/Downloads/xdj-patch-1.3.3.py
+./build-linux.sh ~/Downloads/xdj-patch-1.3.4.py
 ./build/xdj-plus ~/Downloads/XDJ1KMK2.UPD
 ```
 
@@ -368,16 +378,16 @@ Colours are simplified to fit, so flat artwork looks cleanest; transparent areas
 
 <br>
 
-The script makes the same file as the app. Download `xdj-patch-1.3.3.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
+The script makes the same file as the app. Download `xdj-patch-1.3.4.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
 
 ```
-python3 ~/Downloads/xdj-patch-1.3.3.py ~/Downloads/XDJ1KMK2.UPD
+python3 ~/Downloads/xdj-patch-1.3.4.py ~/Downloads/XDJ1KMK2.UPD
 ```
 
 If macOS offers to install Apple's Command Line Tools, accept, then run the command again. The new file is in the `XDJ1KMK2-plus` folder next to your original. For a full-screen start-up picture, add `--fullscreen` and an 800 × 480 PNG:
 
 ```
-python3 ~/Downloads/xdj-patch-1.3.3.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
+python3 ~/Downloads/xdj-patch-1.3.4.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
 ```
 
 </details>
@@ -401,11 +411,11 @@ From 1.3 on, you don't need to download anything new from GitHub:
 - **New firmware:** when you patch, the app fetches the newest Plus build, checks that it comes from this project, and uses it. The header shows which build you get.
 - **New app versions:** the Mac and Windows apps check for a newer version of themselves and ask before updating. Your files are not changed.
 
-Then repeat the install steps with the same official `XDJ1KMK2.UPD`, without going back to the stock firmware first. The 1.3.3 patchers replace the older Plus file for you. With the 1.3 ones, move or delete the old `XDJ1KMK2-plus` folder first, or they stop.
+Then repeat the install steps with the same official `XDJ1KMK2.UPD`, without going back to the stock firmware first. Patchers from 1.3.3 on replace the older Plus file for you. With the 1.3 ones, move or delete the old `XDJ1KMK2-plus` folder first, or they stop.
 
 Patch with internet. Without it, the apps make the version built into them, which may not be the newest.
 
-If you have 1.2 or older, download the 1.3.3 app from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) once. The Python script and Linux patcher also fetch new firmware, but get new versions of themselves from the release page. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+If you have 1.2 or older, download the 1.3.4 app from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) once. The Python script and Linux patcher also fetch new firmware, but get new versions of themselves from the release page. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 To hear about new versions, open the **Watch** menu at the top of this page, choose **Custom** and tick **Releases**.
 
@@ -423,7 +433,7 @@ Once Plus is installed, the player accepts any `XDJ1KMK2.UPD` on the stick, olde
 
 <br>
 
-Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.3.3 first, then go back as above.
+Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.3.4 first, then go back as above.
 
 </details>
 

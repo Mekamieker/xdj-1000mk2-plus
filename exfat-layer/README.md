@@ -1,6 +1,6 @@
 # exFAT layer
 
-This folder is the source code of the exFAT support in XDJ-1000MK2 Plus 1.3.3. It lets the player read exFAT USB sticks and drives, and save hot cues and memory points to them.
+This folder is the source code of the exFAT support in XDJ-1000MK2 Plus 1.3.4. It lets the player read exFAT USB sticks and drives, and save hot cues and memory points to them.
 
 It is a modified version of the exFAT layer of the [XDJ-1000MK2 Firmware Patcher](https://github.com/AudiEtoffe/xdj-1000mk2-firmware-patcher) by Audi Étoffe (version 2.01, commit `4799908`). Like the original, it is licensed under the GNU General Public License, version 2 only: see [LICENSE](LICENSE). The rest of XDJ-1000MK2 Plus is under the MIT License (see the [main README](../README.md#license)).
 
