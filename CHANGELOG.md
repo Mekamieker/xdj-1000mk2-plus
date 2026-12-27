@@ -1,5 +1,28 @@
 # What's new
 
+## 1.3.5, 27 December 2026
+
+[Download the 1.3.5 patcher](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.5) or open your existing 1.3 or newer Mac or Windows app online. Patch the official v1.45 `XDJ1KMK2.UPD` again to update the player.
+
+### Matching keys
+
+- On a standalone player, load a track and open BROWSE. Compatible keys now appear in green, including when you use KEY SHIFT. For example, Gm matches Gm, B♭, Cm and Dm.
+- Over LINK, the other master player takes priority, followed by the selected linked player. Played and tagged tracks keep their row colour in the KEY column.
+
+### Browsing and sorting
+
+- Tap the blue heading to reverse the sort order. KEY groups relative pairs in Camelot order (1A, 1B, 2A, 2B and so on), even with classic key names.
+- **BESIDE TITLE** lets you follow the sort field, keep the artist visible or use the extra field from your rekordbox USB. Hiding ARTIST gives long titles more room.
+- Fixes include rating display and reverse sorting across pages over LINK. INFO also shows the date added when available.
+
+### LIGHT theme
+
+- Played rows are deep violet. Matching keys use a darker green that stays visible on the blue selection. Hot cue colours are darker too. DARK keeps its existing colours.
+
+### Patchers
+
+- The Mac, Windows and Python patchers include 1.3.5 for offline use. The Mac ZIP now preserves the app signature when extracted with standard unzip tools.
+
 ## 1.3.4, 26 December 2026
 
 [Download the 1.3.4 patcher](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.4) or open your 1.3 or 1.3.3 app while online to update it. Patch the official v1.45 `XDJ1KMK2.UPD` again and update the player from USB.
