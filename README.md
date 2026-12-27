@@ -349,9 +349,7 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 
 **On a Mac**
 
-The notarised Mac app is still 1.3.5. Connect to the internet when patching and check that the firmware version says **1.3.6**. Offline, this Mac app produces 1.3.5.
-
-1. Download `XDJ-Plus-Firmware-Patcher-1.3.5.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
+1. Download `XDJ-Plus-Firmware-Patcher-1.3.6.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
 2. Open it, drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 3. Click **Show in Finder** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 

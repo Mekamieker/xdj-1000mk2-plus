@@ -29,8 +29,8 @@
 
 ### Patcher apps
 
-- The Windows and Python patchers include 1.3.6 for offline use
-- The notarised Mac app is still 1.3.5. Connect to the internet when patching and check that the firmware version says **1.3.6**. Offline, this Mac app produces 1.3.5.
+- The Mac, Windows and Python patchers all include 1.3.6 for offline use
+- If you already have the Mac app, open it online to get the update
 
 ## 1.3.5, 27 December 2026
 
