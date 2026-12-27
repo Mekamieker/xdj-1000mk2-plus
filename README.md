@@ -30,7 +30,7 @@ Tips help keep new features and fixes coming.
 |---|---|---|
 | **DECK SCREEN** | ![Stock deck screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-deck.png) | ![New deck screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/deck.png) |
 | **PERFORM** | ![Stock PERFORM screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-perform.png) | ![New PERFORM page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/perform.png) |
-| **TRACK LIST** | ![Stock track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-browse.png) | ![New track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/browse-list.png) |
+| **TRACK LIST** | ![Stock track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-browse.png) | ![New track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/browse-list.png) |
 | **TRACK FILTER** | ![Stock TRACK FILTER screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-filter.png) | ![New TRACK FILTER screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/filter.png) |
 | **SHORTCUT** | ![Stock SHORTCUT screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-shortcut.png) | ![New SHORTCUT page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/shortcut.png) |
 
@@ -151,7 +151,7 @@ Press **TAG TRACK/REMOVE** to tag the loaded track. A TAGGED badge confirms it b
 
 ![TAGGED badge beside the track title](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/deck-tagged.png)
 
-![Track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/browse-list.png)
+![Track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/browse-list.png)
 
 #### Matching keys in BROWSE
 
@@ -177,11 +177,11 @@ In **COLUMNS**, switch ARTIST, BPM, KEY, TIME and COLOR TAG on or off. COLOR TAG
 
 Swipe down on a list for 12 rows instead of 7; the deck info folds into one line with the waveform, time left, BPM and a MASTER key. Swipe up to bring it back. Every list folds, over LINK too.
 
-![Full-screen browsing](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/browse-full.png)
+![Full-screen browsing](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/browse-full.png)
 
 With INFO on, the info column grows to show the track's comment. The deck's INFO page folds the same way, with five rows and the whole comment.
 
-![Full-screen browsing with INFO on](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/info-full.png)
+![Full-screen browsing with INFO on](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/info-full.png)
 
 ### Covers in the ALBUM list
 
@@ -191,13 +191,13 @@ BROWSE > ALBUM shows each album's cover where the stock player shows a disc, als
 
 With INFO on in BROWSE, the selected track's BPM, key, length, rating, cues, artist, album and genre appear beside the list. Leave a track selected for about 1.5 seconds and any artist, album or genre name that runs out of room starts scrolling. Short values stay still. This works in the 7-row and 12-row views.
 
-![Track info beside the list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/info.png)
+![Track info beside the list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/info.png)
 
 ### Full track information page
 
 INFO on the deck screen shows everything about the loaded track on one page, including its file format, such as "WAV 24-bit 48 kHz", its colour and its comment. Open the album or genre from here to go to its list.
 
-![TRACK INFORMATION page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/info-page.png)
+![TRACK INFORMATION page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/info-page.png)
 
 ### Full-screen TRACK FILTER
 
@@ -240,9 +240,9 @@ Set **THEME** in UTILITY to **LIGHT** for a light screen everywhere, or keep **D
 
 | | DARK | LIGHT |
 |---|---|---|
-| **DECK SCREEN** | ![Deck screen in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/dark-deck.png) | ![Deck screen in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/light-deck.png) |
-| **PERFORM** | ![PERFORM page in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/dark-perform.png) | ![PERFORM page in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/light-perform.png) |
-| **TRACK LIST** | ![Track list in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/dark-browse.png) | ![Track list in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/light-browse.png) |
+| **DECK SCREEN** | ![Deck screen in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/dark-deck.png) | ![Deck screen in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/light-deck.png) |
+| **PERFORM** | ![PERFORM page in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/dark-perform.png) | ![PERFORM page in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/light-perform.png) |
+| **TRACK LIST** | ![Track list in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/dark-browse.png) | ![Track list in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/light-browse.png) |
 
 ### Coloured title strip and headers
 
