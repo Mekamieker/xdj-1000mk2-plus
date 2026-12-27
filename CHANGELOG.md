@@ -4,24 +4,35 @@
 
 [Download the 1.3.5 patcher](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.5) or open your existing 1.3 or newer Mac or Windows app online. Patch the official v1.45 `XDJ1KMK2.UPD` again to update the player.
 
-### Matching keys
+### New
 
-- On a standalone player, load a track and open BROWSE. Compatible keys now appear in green, including when you use KEY SHIFT. For example, Gm matches Gm, B♭, Cm and Dm.
-- Over LINK, the other master player takes priority, followed by the selected linked player. Played and tagged tracks keep their row colour in the KEY column.
+- Matching keys now show in green when you’re using just one player. Load a track in Gm and you’ll see Gm, Bb, Cm and Dm in green. The matches follow KEY SHIFT too
+- Press MENU in a track list, or MENU then SORT in a playlist, to see BESIDE TITLE, COLUMNS and SORT together
+- INFO now shows DATE ADDED under the artwork when the date is available
 
-### Browsing and sorting
+### BROWSE and sorting
 
-- Tap the blue heading to reverse the sort order. KEY groups relative pairs in Camelot order (1A, 1B, 2A, 2B and so on), even with classic key names.
-- **BESIDE TITLE** lets you follow the sort field, keep the artist visible or use the extra field from your rekordbox USB. Hiding ARTIST gives long titles more room.
-- Fixes include rating display and reverse sorting across pages over LINK. INFO also shows the date added when available.
+- Under BESIDE TITLE, pick FOLLOW SORT to see what you’re sorting by, ARTIST to keep the artist there or REKORDBOX to use the extra field you chose for your USB stick
+- Switch ARTIST off in COLUMNS to give long titles more room
+- The heading you’re sorting by turns blue. Tap it to reverse the order
+- Sort by KEY and the tracks run in Camelot order, 1A, 1B, 2A, 2B and so on, even if you use classic key names
+- Over LINK, matching keys follow the other player if it’s the master, then the linked player you’ve selected. Played and tagged tracks keep their own colour across the whole row
 
-### LIGHT theme
+### Look
 
-- Played rows are deep violet. Matching keys use a darker green that stays visible on the blue selection. Hot cue colours are darker too. DARK keeps its existing colours.
+- In LIGHT, tracks you’ve played show in violet. Matching keys are a darker green so you can still see them on the blue selection
+- Hot cue colours are a little darker in LIGHT. The colours in DARK stay the same
 
-### Patchers
+### Patcher apps
 
-- The Mac, Windows and Python patchers include 1.3.5 for offline use. The Mac ZIP now preserves the app signature when extracted with standard unzip tools.
+- The Mac and Windows patchers are now 1.3.5 too. The 1.3, 1.3.3 and 1.3.4 apps offer the update themselves
+- The Mac, Windows and Python patchers all include 1.3.5 if you’re patching offline
+
+### Fixes
+
+- Track ratings display correctly in BROWSE
+- Reversing a long list over LINK now works across pages
+- Unzipping the Mac patcher with a third-party utility could leave the app with a broken signature. The new ZIP fixes this
 
 ## 1.3.4, 26 December 2026
 
