@@ -2,9 +2,9 @@
 
 A free firmware upgrade for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have, including the other player's waveform on your screen, key sync, all eight hot cues on one page and full-screen browsing.
 
-**[Download 1.3.5](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.5)** · Released 27 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+**[Download 1.3.6](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.6)** · Released 27 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
 
-**New in 1.3.5** · See matching keys on a single player, choose what appears beside the title and tap a blue column heading to reverse the sort. LIGHT now uses violet for played tracks and darker green for matching keys.
+**New in 1.3.6** · Get a warning with 30 seconds left, preview all three phase meters in SHORTCUT and open INFO faster. This update also fixes RATING sorting, BPM filtering and linked waveform jumps.
 
 > [!WARNING]
 > **Use at your own risk.** Plus changes your player's firmware. It is an independent project, not made or supported by Pioneer DJ or AlphaTheta. Test it before you play out, and keep your original update file so you can [go back to stock](#how-to-go-back-to-the-stock-firmware).
@@ -32,13 +32,13 @@ Tips help keep new features and fixes coming.
 | **PERFORM** | ![Stock PERFORM screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-perform.png) | ![New PERFORM page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/perform.png) |
 | **TRACK LIST** | ![Stock track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-browse.png) | ![New track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@80eae268896e472165ad09126f029ede71bcf714/img/browse-list.png) |
 | **TRACK FILTER** | ![Stock TRACK FILTER screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-filter.png) | ![New TRACK FILTER screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/filter.png) |
-| **SHORTCUT** | ![Stock SHORTCUT screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-shortcut.png) | ![New SHORTCUT page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/shortcut.png) |
+| **SHORTCUT** | ![Stock SHORTCUT screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-shortcut.png) | ![New SHORTCUT page](img/shortcut.png) |
 
 ## Features
 
 ### See the other player's waveform
 
-The linked player's waveform scrolls in a band above yours, on the same scale, so beats in time line up and drift is easy to see. The title row shows its BPM, key and time left, and a small read-out shows how many milliseconds apart the beats are. Its label, such as P1, is in that player's colour, and the eye beside it hides your track's title. When the other player is in a loop, the band shows it.
+The linked player's waveform scrolls in a band above yours, on the same scale, so beats in time line up and drift is easy to see. The title row shows its BPM, key and time left, and a small read-out shows how many milliseconds apart the beats are while both decks are playing or looping. Its label, such as P1, is in that player's colour, and the eye beside it hides your track's title. When the other player is in a loop, the band shows it.
 
 Lettered flags mark the other player’s hot cues on the upper waveform. Red triangles mark memory cues.
 
@@ -171,7 +171,7 @@ Press **MENU** in TRACK, or **MENU → SORT** in a playlist. Under **BESIDE TITL
 
 In **COLUMNS**, switch ARTIST, BPM, KEY, TIME and COLOR TAG on or off. COLOR TAG controls the small rekordbox colour square. Hide ARTIST to give long titles more room. The player remembers the column switches and starts each session on FOLLOW SORT.
 
-![COLUMNS panel](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/columns.png)
+![COLUMNS panel](img/columns.png)
 
 ### Swipe for full-screen browsing
 
@@ -262,7 +262,7 @@ SHORTCUT opens the settings you change most during a set:
 - **PLAYBACK**: hot cue auto load, quantize beat value, VINYL RELEASE and TAP TEMPO BOX
 - **BROWSE**: the track list, playlists, search, matching tracks, MY SETTINGS and the key style
 
-![SHORTCUT page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/shortcut.png)
+![SHORTCUT page](img/shortcut.png)
 
 WAVEFORM COLOR can be changed at any time, even with no track loaded and no USB drive in.
 
@@ -349,25 +349,27 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 
 **On a Mac**
 
+The notarised Mac app is still 1.3.5. Connect to the internet when patching and check that the firmware version says **1.3.6**. Offline, this Mac app produces 1.3.5.
+
 1. Download `XDJ-Plus-Firmware-Patcher-1.3.5.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
 2. Open it, drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 3. Click **Show in Finder** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 **On Windows**
 
-1. Download `XDJ-Plus-Firmware-Patcher-1.3.5.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
+1. Download `XDJ-Plus-Firmware-Patcher-1.3.6.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
 2. Open it. It is not signed yet, so if Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
 3. Drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 4. Click **Show in Explorer** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 **On Linux**
 
-Use the Python script below, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler, Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.3.5.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
+Use the Python script below, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler, Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.3.6.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
 
 ```
 git clone https://github.com/spotdgtl/xdj-1000mk2-plus.git
 cd xdj-1000mk2-plus/patcher
-./build-linux.sh ~/Downloads/xdj-patch-1.3.5.py
+./build-linux.sh ~/Downloads/xdj-patch-1.3.6.py
 ./build/xdj-plus ~/Downloads/XDJ1KMK2.UPD
 ```
 
@@ -394,16 +396,16 @@ Colours are simplified to fit, so flat artwork looks cleanest; transparent areas
 
 <br>
 
-The script makes the same file as the app. Download `xdj-patch-1.3.5.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
+The script makes the same file as the app. Download `xdj-patch-1.3.6.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
 
 ```
-python3 ~/Downloads/xdj-patch-1.3.5.py ~/Downloads/XDJ1KMK2.UPD
+python3 ~/Downloads/xdj-patch-1.3.6.py ~/Downloads/XDJ1KMK2.UPD
 ```
 
 If macOS offers to install Apple's Command Line Tools, accept, then run the command again. The new file is in the `XDJ1KMK2-plus` folder next to your original. For a full-screen start-up picture, add `--fullscreen` and an 800 × 480 PNG:
 
 ```
-python3 ~/Downloads/xdj-patch-1.3.5.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
+python3 ~/Downloads/xdj-patch-1.3.6.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
 ```
 
 </details>
@@ -431,7 +433,7 @@ Then repeat the install steps with the same official `XDJ1KMK2.UPD`, without goi
 
 Patch with internet. Without it, the apps make the version built into them, which may not be the newest.
 
-If you have 1.2 or older, download the 1.3.5 app from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) once. The Python script and Linux patcher also fetch new firmware, but get new versions of themselves from the release page. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
+If you have 1.2 or older, download the app for your computer from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) once. The Python script and Linux patcher also fetch new firmware, but get new versions of themselves from the release page. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 To hear about new versions, open the **Watch** menu at the top of this page, choose **Custom** and tick **Releases**.
 
@@ -449,7 +451,7 @@ Once Plus is installed, the player accepts any `XDJ1KMK2.UPD` on the stick, olde
 
 <br>
 
-Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.3.5 first, then go back as above.
+Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.3.6 first, then go back as above.
 
 </details>
 

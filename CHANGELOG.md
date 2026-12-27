@@ -1,5 +1,37 @@
 # What's new
 
+## 1.3.6, 27 December 2026
+
+[Download 1.3.6](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.6) or open your existing 1.3 or newer Mac or Windows app online. Patch the official v1.45 `XDJ1KMK2.UPD` again to update the player.
+
+### New
+
+- The end-of-track warning is back. The lights either side of NEEDLE COUNTDOWN flash with 30 seconds left and speed up at 15 seconds
+- SHORTCUT now shows a preview of each of the three PHASE METER options
+
+### Deck screen and INFO
+
+- INFO opens with the details already loaded for the track. The comment and track count can fill in a moment later
+- With MS READOUT on, the timing difference only shows while both players are playing or looping. Pause or cue either player and it disappears until you start playing again
+
+### BROWSE and sorting
+
+- When you reverse a playlist sorted by RATING, the track you select loads and stays highlighted when you return to BROWSE, on USB and over LINK
+- Fixed a case where the USB player showed the full playlist even though the BPM filter was still on
+- The headings in BESIDE TITLE, COLUMNS and SORT line up with the rows below
+
+### Fixes
+
+- With QUANTIZE set to 1, pressing OUT before playback reaches the IN point could leave the loop open. The player now remembers that press
+- Fixed a jump forward in the other player’s waveform just after a loop returns to the start
+- If the 3-BAND overview is missing from your USB export, the player can now use the track’s detailed 3-BAND waveform to draw it
+- The title strip and headers keep their colour when you eject the USB stick and switch to rekordbox during the same session
+
+### Patcher apps
+
+- The Windows and Python patchers include 1.3.6 for offline use
+- The notarised Mac app is still 1.3.5. Connect to the internet when patching and check that the firmware version says **1.3.6**. Offline, this Mac app produces 1.3.5.
+
 ## 1.3.5, 27 December 2026
 
 [Download the 1.3.5 patcher](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.5) or open your existing 1.3 or newer Mac or Windows app online. Patch the official v1.45 `XDJ1KMK2.UPD` again to update the player.
