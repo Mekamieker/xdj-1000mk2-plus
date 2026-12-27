@@ -28,11 +28,11 @@ Tips help keep new features and fixes coming.
 
 | | Stock | Plus |
 |---|---|---|
-| **DECK SCREEN** | ![Stock deck screen](img/stock-deck.png) | ![New deck screen](img/deck.png) |
-| **PERFORM** | ![Stock PERFORM screen](img/stock-perform.png) | ![New PERFORM page](img/perform.png) |
-| **TRACK LIST** | ![Stock track list](img/stock-browse.png) | ![New track list](img/browse-list.png) |
-| **TRACK FILTER** | ![Stock TRACK FILTER screen](img/stock-filter.png) | ![New TRACK FILTER screen](img/filter.png) |
-| **SHORTCUT** | ![Stock SHORTCUT screen](img/stock-shortcut.png) | ![New SHORTCUT page](img/shortcut.png) |
+| **DECK SCREEN** | ![Stock deck screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-deck.png) | ![New deck screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/deck.png) |
+| **PERFORM** | ![Stock PERFORM screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-perform.png) | ![New PERFORM page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/perform.png) |
+| **TRACK LIST** | ![Stock track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-browse.png) | ![New track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/browse-list.png) |
+| **TRACK FILTER** | ![Stock TRACK FILTER screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-filter.png) | ![New TRACK FILTER screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/filter.png) |
+| **SHORTCUT** | ![Stock SHORTCUT screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/stock-shortcut.png) | ![New SHORTCUT page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/shortcut.png) |
 
 ## Features
 
@@ -44,13 +44,13 @@ Lettered flags mark the other player’s hot cues on the upper waveform. Red tri
 
 By default, the master player shows MASTER PLAYER above its waveform. To show the other player's waveform or phase meter there, set **LINK DISPLAY ON MASTER** to **SHOW** in UTILITY.
 
-![Deck screen with the second player's waveform above](img/deck.png)
+![Deck screen with the second player's waveform above](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/deck.png)
 
 ### Linked players at a glance
 
 Open INFO, then hold **INFO** for LINK INFO: a card for each linked player shows its track, artist, BPM and key, whether it is playing, and MASTER and SYNC tags. The selected card adds the track's colour, album, genre, length and star rating.
 
-![LINK INFO with one linked player](img/link-info.png)
+![LINK INFO with one linked player](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/link-info.png)
 
 ### Three phase meters
 
@@ -58,13 +58,13 @@ Choose a view for the top of the deck screen on the SHORTCUT page.
 
 | Type 1 | Type 2 | Type 3 |
 |:---:|:---:|:---:|
-| <img src="img/phase-meter-1.png" width="270" alt="Phase meter type 1"> | <img src="img/phase-meter-2.png" width="270" alt="Phase meter type 2"> | <img src="img/phase-meter-3.png" width="270" alt="Phase meter type 3"> |
+| <img src="https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/phase-meter-1.png" width="270" alt="Phase meter type 1"> | <img src="https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/phase-meter-2.png" width="270" alt="Phase meter type 2"> | <img src="https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/phase-meter-3.png" width="270" alt="Phase meter type 3"> |
 
 ### One-tap key sync
 
 Tap the key to shift your track to the nearest key that fits the other player's; tap again to go back. Green means the keys match, grey that they do not, amber that something changed.
 
-![Key display states](img/keysync.png)
+![Key display states](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/keysync.png)
 
 ### Key shift in semitones
 
@@ -80,7 +80,7 @@ The waveform is wider and taller than on the stock player, is drawn the way the 
 
 BLUE, RGB and 3-BAND use smoother edges to reduce flashing on thin peaks at all five zoom levels, in both DARK and LIGHT.
 
-![Deck screen in 3-BAND](img/deck-3band.png)
+![Deck screen in 3-BAND](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/deck-3band.png)
 
 ### Larger time and real tempo
 
@@ -98,15 +98,15 @@ Set **NEXT CUE** in UTILITY to **NAMES** and the NEXT CUE box shows the names of
 
 PERFORM shows all three at once, so you never switch pad modes mid-mix. Each hot cue shows where it sits in the track, and an infinity mark if it holds a loop. Turn on **HOT CUE COLOR** in UTILITY to see each cue in a lighter shade of its rekordbox colour. For a beat jump, pick a size from 1 to 32 and tap **BACK** or **FWD**.
 
-![PERFORM with HOT CUE COLOR on: each hot cue in its own colour](img/perform-colours.png)
+![PERFORM with HOT CUE COLOR on: each hot cue in its own colour](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/perform-colours.png)
 
-![PERFORM page](img/perform.png)
+![PERFORM page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/perform.png)
 
 ### Compact or large PERFORM pads
 
 The page above is the **COMPACT** layout. For bigger keys, closer to the stock player, set **PERFORM LAYOUT** in UTILITY to **LARGE**: BEAT JUMP on the bottom row, and a top row that switches between hot cues and loops. **BANK** switches between hot cues A to D and E to H.
 
-![PERFORM page, LARGE layout](img/perform-large.png)
+![PERFORM page, LARGE layout](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/perform-large.png)
 
 ### GATE CUE for hot cues
 
@@ -118,11 +118,11 @@ Tap **NEXT CUE** and hot cue pads A to H replace the track position strip. Tap a
 
 In COMPACT, tap a beat jump size first, then **BACK** or **FWD** to jump. The quick pads and PERFORM share the same selection.
 
-![Quick pads with hot cues A to H](img/quick-hotcue.png)
+![Quick pads with hot cues A to H](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/quick-hotcue.png)
 
 | BEAT JUMP | BEAT LOOP |
 |:---:|:---:|
-| <img src="img/quick-jump.png" width="400" alt="Quick pads in BEAT JUMP"> | <img src="img/quick-loop.png" width="400" alt="Quick pads in BEAT LOOP, with a 4-beat loop playing"> |
+| <img src="https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/quick-jump.png" width="400" alt="Quick pads in BEAT JUMP"> | <img src="https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/quick-loop.png" width="400" alt="Quick pads in BEAT LOOP, with a 4-beat loop playing"> |
 
 ### Jumps and loops up to 32 beats
 
@@ -137,7 +137,7 @@ Beat jump runs from 1 to 32 beats, and a playing loop moves by up to 32 (stock: 
 
 The waveform shows the loop size once you turn or push the rotary, until shortly after you let go of the button. A short press still tags the track.
 
-![Loop size shown on the waveform](img/loop.png)
+![Loop size shown on the waveform](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/loop.png)
 
 ### Instant vinyl release
 
@@ -149,9 +149,9 @@ Every track shows its BPM, key, length and artist, in larger text, with the sele
 
 Press **TAG TRACK/REMOVE** to tag the loaded track. A TAGGED badge confirms it beside the title, then shrinks to a small tag icon. Press again to remove the tag; the badge says UNTAGGED. This works on the deck screen, INFO, LINK INFO and PERFORM.
 
-![TAGGED badge beside the track title](img/deck-tagged.png)
+![TAGGED badge beside the track title](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/deck-tagged.png)
 
-![Track list](img/browse-list.png)
+![Track list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/browse-list.png)
 
 #### Matching keys in BROWSE
 
@@ -159,7 +159,7 @@ Load a track on a single player to highlight compatible keys in green. With Gm l
 
 Over LINK, Plus looks first for another player acting as master, then for the selected linked player. Played and tagged tracks keep their row colour, including the key. In LIGHT, played rows are violet.
 
-![LIGHT browser with Gm playing and the compatible Bb key highlighted in green on row 07](img/browse-key-light.png)
+![LIGHT browser with Gm playing and the compatible Bb key highlighted in green on row 07](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/browse-key-light.png)
 
 ### Choose the track list columns
 
@@ -171,17 +171,17 @@ Press **MENU** in TRACK, or **MENU → SORT** in a playlist. Under **BESIDE TITL
 
 In **COLUMNS**, switch ARTIST, BPM, KEY, TIME and COLOR TAG on or off. COLOR TAG controls the small rekordbox colour square. Hide ARTIST to give long titles more room. The player remembers the column switches and starts each session on FOLLOW SORT.
 
-![COLUMNS panel](img/columns.png)
+![COLUMNS panel](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/columns.png)
 
 ### Swipe for full-screen browsing
 
 Swipe down on a list for 12 rows instead of 7; the deck info folds into one line with the waveform, time left, BPM and a MASTER key. Swipe up to bring it back. Every list folds, over LINK too.
 
-![Full-screen browsing](img/browse-full.png)
+![Full-screen browsing](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/browse-full.png)
 
 With INFO on, the info column grows to show the track's comment. The deck's INFO page folds the same way, with five rows and the whole comment.
 
-![Full-screen browsing with INFO on](img/info-full.png)
+![Full-screen browsing with INFO on](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/info-full.png)
 
 ### Covers in the ALBUM list
 
@@ -191,13 +191,13 @@ BROWSE > ALBUM shows each album's cover where the stock player shows a disc, als
 
 With INFO on in BROWSE, the selected track's BPM, key, length, rating, cues, artist, album and genre appear beside the list. Leave a track selected for about 1.5 seconds and any artist, album or genre name that runs out of room starts scrolling. Short values stay still. This works in the 7-row and 12-row views.
 
-![Track info beside the list](img/info.png)
+![Track info beside the list](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/info.png)
 
 ### Full track information page
 
 INFO on the deck screen shows everything about the loaded track on one page, including its file format, such as "WAV 24-bit 48 kHz", its colour and its comment. Open the album or genre from here to go to its list.
 
-![TRACK INFORMATION page](img/info-page.png)
+![TRACK INFORMATION page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/info-page.png)
 
 ### Full-screen TRACK FILTER
 
@@ -210,7 +210,7 @@ Hold **TRACK FILTER** in a track list for a full-screen filter page with large b
 
 Tick the lines you want. **MATCHES** counts the tracks that fit, and **CLOSE** lists them. Hold **RESET** to clear the filter, MATCH MASTER included.
 
-![TRACK FILTER page](img/filter.png)
+![TRACK FILTER page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/filter.png)
 
 On the deck screen, hold **TRACK FILTER** to open this page.
 
@@ -222,7 +222,7 @@ Tap **MATCH MASTER** on the filter page to take the master player's BPM and key 
 
 MY TAG shows your four rekordbox My Tag categories side by side. Tick the tags you want and set each category to **AND** or **OR**.
 
-![MY TAG page](img/mytag.png)
+![MY TAG page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/mytag.png)
 
 ### Library opens when you plug in USB
 
@@ -232,7 +232,7 @@ With no track loaded, the library opens by itself when a USB drive is ready. It 
 
 Lists open as fast as on the stock player and scroll smoothly, also over LINK. For the fastest LINK lists, use 1.3.3 or newer on both players. Tap the blue heading to reverse the order, for example to put the highest BPM first. If the sort field has no visible column, tap its separate sort label. KEY groups relative pairs in Camelot order even when you display classic key names.
 
-![Track list sorted by KEY with a blue arrow on the active heading](img/sort-key.png)
+![Track list sorted by KEY with a blue arrow on the active heading](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/sort-key.png)
 
 ### Dark and light themes
 
@@ -240,9 +240,9 @@ Set **THEME** in UTILITY to **LIGHT** for a light screen everywhere, or keep **D
 
 | | DARK | LIGHT |
 |---|---|---|
-| **DECK SCREEN** | ![Deck screen in DARK](img/dark-deck.png) | ![Deck screen in LIGHT](img/light-deck.png) |
-| **PERFORM** | ![PERFORM page in DARK](img/dark-perform.png) | ![PERFORM page in LIGHT](img/light-perform.png) |
-| **TRACK LIST** | ![Track list in DARK](img/dark-browse.png) | ![Track list in LIGHT](img/light-browse.png) |
+| **DECK SCREEN** | ![Deck screen in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/dark-deck.png) | ![Deck screen in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/light-deck.png) |
+| **PERFORM** | ![PERFORM page in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/dark-perform.png) | ![PERFORM page in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/light-perform.png) |
+| **TRACK LIST** | ![Track list in DARK](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/dark-browse.png) | ![Track list in LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/light-browse.png) |
 
 ### Coloured title strip and headers
 
@@ -250,9 +250,9 @@ In BROWSE, press **BACK** until the list shows USB, press **MENU** and choose **
 
 | DECK SCREEN | TRACK LIST |
 |:---:|:---:|
-| <img src="img/header-deck.png" width="400" alt="Deck screen with the title strip in GREEN"> | <img src="img/header-list.png" width="400" alt="Track list with the header row in GREEN"> |
+| <img src="https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/header-deck.png" width="400" alt="Deck screen with the title strip in GREEN"> | <img src="https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/header-list.png" width="400" alt="Track list with the header row in GREEN"> |
 
-![The title strip in each BACKGROUND COLOR, in DARK and LIGHT](img/header-colours.png)
+![The title strip in each BACKGROUND COLOR, in DARK and LIGHT](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/header-colours.png)
 
 ### Quick settings on the SHORTCUT page
 
@@ -262,7 +262,7 @@ SHORTCUT opens the settings you change most during a set:
 - **PLAYBACK**: hot cue auto load, quantize beat value, VINYL RELEASE and TAP TEMPO BOX
 - **BROWSE**: the track list, playlists, search, matching tracks, MY SETTINGS and the key style
 
-![SHORTCUT page](img/shortcut.png)
+![SHORTCUT page](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/shortcut.png)
 
 WAVEFORM COLOR can be changed at any time, even with no track loaded and no USB drive in.
 
@@ -337,7 +337,7 @@ The new screens follow the LANGUAGE setting in UTILITY. A few short labels, such
 
 Replace the Pioneer DJ start-up logo with your own logo or a full-screen picture (see [How to install](#1-patch-the-firmware)).
 
-![Start-up screen](img/boot.png)
+![Start-up screen](https://cdn.jsdelivr.net/gh/spotdgtl/xdj-1000mk2-plus@v1.3.5/img/boot.png)
 
 ## How to install
 
