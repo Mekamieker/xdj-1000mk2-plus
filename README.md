@@ -2,9 +2,9 @@
 
 A free firmware upgrade for the Pioneer XDJ-1000MK2. It gives the touch screen a new look and adds features the stock player does not have, including the other player's waveform on your screen, key sync, all eight hot cues on one page and full-screen browsing.
 
-**[Download 1.3.6](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.6)** · Released 27 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
+**[Download 1.3.7](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.7)** · Released 28 December 2026. See [what's new](CHANGELOG.md) and [all releases](https://github.com/spotdgtl/xdj-1000mk2-plus/releases).
 
-**New in 1.3.6** · Get a warning with 30 seconds left, preview all three phase meters in SHORTCUT and open INFO faster. This update also fixes RATING sorting, BPM filtering and linked waveform jumps.
+**New in 1.3.7** · The small player now flashes red with 30 seconds left, shows when playback is paused and follows your BPM precision setting. This release also fixes TAG LIST clipping and improves USB saves and linked playback.
 
 > [!WARNING]
 > **Use at your own risk.** Plus changes your player's firmware. It is an independent project, not made or supported by Pioneer DJ or AlphaTheta. Test it before you play out, and keep your original update file so you can [go back to stock](#how-to-go-back-to-the-stock-firmware).
@@ -349,25 +349,27 @@ No firmware is provided here. You download the official firmware from AlphaTheta
 
 **On a Mac**
 
+**Mac users:** The notarised app is version **1.3.6**. Run it online and check that it reports firmware **1.3.7** before updating your player. Offline, the Mac app still produces 1.3.6.
+
 1. Download `XDJ-Plus-Firmware-Patcher-1.3.6.zip` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest), unzip it and move the app to Applications. It needs macOS 12 or newer and is notarised by Apple.
 2. Open it, drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 3. Click **Show in Finder** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 **On Windows**
 
-1. Download `XDJ-Plus-Firmware-Patcher-1.3.6.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
+1. Download `XDJ-Plus-Firmware-Patcher-1.3.7.exe` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest). It is made for 64-bit Windows 10 and 11, with nothing to install, but has not been tested on a Windows PC yet.
 2. Open it. It is not signed yet, so if Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
 3. Drop in `XDJ1KMK2.UPD` and click **Patch Firmware File**.
 4. Click **Show in Explorer** and copy `XDJ1KMK2.UPD` from the new `XDJ1KMK2-plus` folder to the top level of the USB stick. Do not rename it.
 
 **On Linux**
 
-Use the Python script below, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler, Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.3.6.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
+Use the Python script below, or build the command-line patcher from the [patcher](patcher) folder. You need a C compiler, Python 3 (on Debian or Ubuntu: `sudo apt install build-essential python3`) and `xdj-patch-1.3.7.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest):
 
 ```
 git clone https://github.com/spotdgtl/xdj-1000mk2-plus.git
 cd xdj-1000mk2-plus/patcher
-./build-linux.sh ~/Downloads/xdj-patch-1.3.6.py
+./build-linux.sh ~/Downloads/xdj-patch-1.3.7.py
 ./build/xdj-plus ~/Downloads/XDJ1KMK2.UPD
 ```
 
@@ -394,16 +396,16 @@ Colours are simplified to fit, so flat artwork looks cleanest; transparent areas
 
 <br>
 
-The script makes the same file as the app. Download `xdj-patch-1.3.6.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
+The script makes the same file as the app. Download `xdj-patch-1.3.7.py` from the [latest release](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/latest) and run:
 
 ```
-python3 ~/Downloads/xdj-patch-1.3.6.py ~/Downloads/XDJ1KMK2.UPD
+python3 ~/Downloads/xdj-patch-1.3.7.py ~/Downloads/XDJ1KMK2.UPD
 ```
 
 If macOS offers to install Apple's Command Line Tools, accept, then run the command again. The new file is in the `XDJ1KMK2-plus` folder next to your original. For a full-screen start-up picture, add `--fullscreen` and an 800 × 480 PNG:
 
 ```
-python3 ~/Downloads/xdj-patch-1.3.6.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
+python3 ~/Downloads/xdj-patch-1.3.7.py --fullscreen ~/Downloads/picture.png ~/Downloads/XDJ1KMK2.UPD
 ```
 
 </details>
@@ -449,7 +451,7 @@ Once Plus is installed, the player accepts any `XDJ1KMK2.UPD` on the stick, olde
 
 <br>
 
-Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.3.6 first, then go back as above.
+Those first builds show **Ver 1.45** like the stock firmware, so the player skips your original file. Install 1.3.7 first, then go back as above.
 
 </details>
 

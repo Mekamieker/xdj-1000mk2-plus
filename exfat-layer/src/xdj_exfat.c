@@ -155,7 +155,9 @@ static uint32_t g_heap_used;           /* (defined with the allocator below) */
 unsigned g_dbg[12];   /* diagnostic: reads, last lba, last count, max lba, n_fat, n_dirgen, n_data, total, errors, last err, writes, cmds */
 #endif
 static int serve(dstate *st, unsigned lba, unsigned count, void *buf) {
+#if !defined(XDJ_QUIET) || defined(XDJ_TEST) || defined(XDJ_DIAGVER)
     unsigned dirs, data, fat;
+#endif
     int r = st->w ? x2w_read(st->w, lba, count, buf) : x2f_read(st->x, lba, count, buf);
 #ifdef XDJ_HEAPPROBE
     if ((g_dbg_n++ & 511) == 0) {        /* every 512th read: free 4 KB blocks now (min kept), and the layer's own use */
@@ -172,6 +174,7 @@ static int serve(dstate *st, unsigned lba, unsigned count, void *buf) {
     x2f_stats(st->x, &g_dbg[5], &g_dbg[6], &g_dbg[4]);
 #endif
     if (r != X2F_OK) { g_last_err = (unsigned)-r; diag_raise('E', (unsigned)-r); return -1; }
+#if !defined(XDJ_QUIET) || defined(XDJ_TEST) || defined(XDJ_DIAGVER)
     if (g_served < 15) g_served++;
     x2f_stats(st->x, &dirs, &data, &fat);
     if (data) diag_raise('D', dirs);
@@ -186,6 +189,7 @@ static int serve(dstate *st, unsigned lba, unsigned count, void *buf) {
     }
     if (diag_rank(VER_PTR[2]) == diag_rank('B')) VER_PTR[3] = hexd(g_served);
     else if (diag_rank(VER_PTR[2]) >= diag_rank('C') && diag_rank(VER_PTR[2]) <= diag_rank('D')) VER_PTR[3] = hexd(dirs);
+#endif
     return 0;
 }
 
@@ -463,8 +467,10 @@ static int xdj_io_inner(void *disk, int cmd, unsigned lba, void *buf, unsigned c
     }
     if (cmd == 1) {
         count &= 0xFFFF;
+#if !defined(XDJ_QUIET) || defined(XDJ_TEST) || defined(XDJ_DIAGVER)
         if (g_reads < 15) g_reads++;
         if (diag_rank(VER_PTR[2]) <= diag_rank('R')) diag_force('R', g_reads);
+#endif
         if (st->mode == MODE_UNKNOWN) probe(st, disk);
         if (st->mode == MODE_EXFAT) return serve(st, lba, count, buf);
         return fw_orig_io(disk, cmd, lba, buf, count);

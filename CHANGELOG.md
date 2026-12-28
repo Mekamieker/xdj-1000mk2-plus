@@ -1,5 +1,30 @@
 # What's new
 
+## 1.3.7, 28 December 2026
+
+[Download 1.3.7](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.7) or open your existing Plus 1.3 or newer patcher online and patch the official v1.45 file again.
+
+**Mac users:** The notarised app is version **1.3.6**. Run it online and check that it reports firmware **1.3.7** before updating your player. Offline, the Mac app still produces 1.3.6.
+
+### Small player
+
+- The progress bar flashes red with 30 seconds left and doubles its speed at 15 seconds, just like NEEDLE COUNTDOWN.
+- The strip shows PAUSED with a red playhead when you pause. It also shows when a track is loading, a loop is playing or EMERGENCY LOOP is active.
+- BPM follows the main screen’s decimal setting. Both views use the same track number, and long numbers leave room for TIME or REMAIN.
+- The MASTER button lines up with its touch area.
+
+### TAG LIST, Search and BROWSE
+
+- With no USB stick connected, the entire empty TAG LIST message fits beside the preview column. The heading spacing and alignment are fixed, and the message uses the player’s language again.
+- The empty Search message stays centred when you close the keyboard.
+- Turning the encoder while a BPM filter refreshes now preserves your selection.
+
+### Playback and USB
+
+- Improved overview refresh when switching USB libraries that share track IDs, including over LINK.
+- Fixed cue, loop and waveform alignment on long recordings over LINK and a timing issue with quantised loop OUT at slow speeds.
+- On exFAT drives, a full save queue no longer drops an earlier pending save. If a metadata write fails, the player blocks further writes until you reconnect the drive. After a write error, reconnect the drive and check that your cues were saved.
+
 ## 1.3.6, 27 December 2026
 
 [Download 1.3.6](https://github.com/spotdgtl/xdj-1000mk2-plus/releases/tag/v1.3.6) or open your existing 1.3 or newer Mac or Windows app online. Patch the official v1.45 `XDJ1KMK2.UPD` again to update the player.

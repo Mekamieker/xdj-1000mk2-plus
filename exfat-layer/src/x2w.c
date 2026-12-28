@@ -71,7 +71,7 @@ struct x2w {
     uint32_t Sd, F, total, fend, vsh, vspc, rsh, d, heap, ccount;
     uint32_t *bm_ch, bm_nch, cur;
     uint8_t ok, dirty_was, dirty_on, broken, touched;
-    uint8_t xerr;                      /* x2f could not list a folder this write needed */
+    uint8_t xerr;                      /* directory lookup or pending queue failed */
     w_fov *ov; uint32_t nov, cov;
     w_bk *bk; uint32_t nbk, cbk;
     w_ovl *os; uint32_t nos, cos;
@@ -792,7 +792,8 @@ static uint32_t dir_prev(x2w_t *w, uint32_t lba, uint8_t *pv) {
 static void pend_add(x2w_t *w, uint32_t lba, uint32_t slot) {
     uint32_t i;
     for (i = 0; i < w->npd; i++) if (w->pd[i].lba == lba && (w->pd[i].slot == slot || w->pd[i].slot == WHOLE)) return;
-    if (w->npd == NPEND) { for (i = 1; i < NPEND; i++) w->pd[i - 1] = w->pd[i]; w->npd--; w->st.dropped++; }   /* (not seen) */
+    /* Never displace an acknowledged save to accept a new one. */
+    if (w->npd == NPEND) { w->xerr = 1; return; }
     w->pd[w->npd].lba = lba; w->pd[w->npd].slot = slot; w->npd++;
     w->st.deferred++;
 }
@@ -1256,9 +1257,13 @@ int x2w_write(x2w_t *w, uint32_t lba, uint32_t n, const void *vbuf) {
         else i += data_run(w, L, n - i, s, &r);
     }
     if (w->xerr) r = -1;
-    if (w->touched && w->npd && pend_run(w)) r = -1;
+    if (!r && w->touched && w->npd && pend_run(w)) r = -1;
+    if (w->xerr) r = -1;   /* retry can enqueue more than one slot */
     if (fat_flush(w)) r = -1;
-    if (r && w->dirty_on) w->broken = 1;                     /* the stick may be half way: leave VolumeDirty set */
+    /* The directory overlay can already contain the failed sector, even
+       when setting VolumeDirty was the first failed I/O. Do not let a
+       byte-identical retry report success. Remount rebuilds the view. */
+    if (r && (w->touched || w->dirty_on || w->xerr)) { w->ok = 0; w->broken = 1; }                     /* the stick may be half way: leave VolumeDirty set */
     clean(w);
     if (r) w->st.failed++;
     return r ? -1 : 0;
